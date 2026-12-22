@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#091522">
+    <link rel="icon" href="data:,">
+    <title>Motion Range · Station Relay</title>
+    <script type="module" crossorigin src="./assets/relay-37GG8fHU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/relay-BL00hekM.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Station Relay training arena"></canvas>
+    <video id="camera" autoplay muted playsinline aria-hidden="true"></video>
+    <main id="setup">
+      <section>
+        <div class="brand"><i></i> Station Relay</div>
+        <div id="intro">
+          <h1>Motion <em>Range</em></h1>
+          <p>Eight targets. One shot per kill. Each returns after three seconds. Play as long as you like.</p>
+          <fieldset>
+            <legend>Play area</legend>
+            <label><input type="radio" name="area" value="1"><span>1 × 1 m</span></label>
+            <label><input type="radio" name="area" value="1.5" checked><span>1.5 × 1.5 m</span></label>
+            <label><input type="radio" name="area" value="2"><span>2 × 2 m</span></label>
+          </fieldset>
+          <p id="hint">Stand in the center of a clear area. Allow camera and motion access to walk and aim.</p>
+        </div>
+        <div id="progress" hidden>
+          <h2 id="stage">Checking sensors</h2>
+          <p id="instruction" role="status"></p>
+          <progress id="steps" max="3" value="0"></progress>
+        </div>
+        <button id="track" class="primary">Calibrate movement</button>
+        <button id="fallback">Use joystick</button>
+        <button id="cancel" hidden>Back to setup</button>
+      </section>
+      <div id="badge">360° &nbsp; / &nbsp; Solo training</div>
+    </main>
+    <div id="hud" hidden>
+      <div id="score"><strong id="kills">0</strong> Kills <span id="accuracy"></span></div>
+      <div id="mode"></div>
+      <button id="stop">Stop</button>
+      <div id="reticle"><i></i></div>
+      <div id="diagnostics">
+        <canvas id="map" width="172" height="172" aria-label="Overhead view of player and targets"></canvas>
+        <div id="readout"></div>
+      </div>
+      <div id="guide"></div>
+      <div id="joystick" hidden><div id="thumb"></div></div>
+      <div id="actions">
+        <div id="wheel" hidden><b>Center</b><b>Stats</b><b>Stop</b></div>
+        <button id="fire" aria-label="Fire. Hold for more options"><span></span></button>
+      </div>
+    </div>
+    <div id="rotate">Rotate your device to landscape</div>
+  </body>
+</html>
